@@ -5,7 +5,7 @@
   'use strict';
 
   var SUMMER_SPEC = {
-    shirt: { Material: 'Premium fine cotton lawn', Length: '3 metres', Work: 'Multi-head thread embroidery on front & sleeves' },
+    shirt: { Material: 'Premium fine cotton lawn', Length: '2.5 metres', Work: 'Multi-head thread embroidery on front & sleeves' },
     dupatta: { Material: 'Lightweight voile / chiffon', Length: '2.5 metres', Colour: 'Matching to design' },
     trouser: { Material: 'Dyed matching lawn (unstitched)', Length: '2.5 metres', Colour: 'Matching to design' }
   };
