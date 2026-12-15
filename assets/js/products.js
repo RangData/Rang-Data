@@ -155,10 +155,10 @@
       imgs: ['https://i.ibb.co/cSJfxsKB/2.jpg', 'https://i.ibb.co/zhDtPwxD/2a.jpg', 'https://i.ibb.co/V0DvKTLp/2aa.jpg'] },
 
     { id: 'kh103', code: 'KH-103', collection: 'printed', season: 'winter', name: 'Rust Floral Printed Khaddar Suit', color: 'Rust', pieces: 3, fabric: 'Winter Khaddar', price: 2500, status: 'in-stock',
-      imgs: ['https://i.ibb.co/KccB0ZwN/3.jpg', 'https://i.ibb.co/Q3mtVZ5W/3a.jpg', 'https://i.ibb.co/2H4LmLn/3aa.jpg'] },
+      imgs: ['https://i.ibb.co/jkLPNkw2/3.jpg', 'https://i.ibb.co/xSxJnWpg/3a.jpg', 'https://i.ibb.co/xts4w9Hy/3aa.jpg'] },
 
     { id: 'kh104', code: 'KH-104', collection: 'printed', season: 'winter', name: 'Mustard Peony Printed Khaddar Suit', color: 'Mustard', pieces: 3, fabric: 'Winter Khaddar', price: 2500, status: 'in-stock',
-      imgs: ['https://i.ibb.co/8gRG0W33/4.jpg', 'https://i.ibb.co/Xrt8pTLH/4a.jpg', 'https://i.ibb.co/qYgp9759/4aa.jpg'] },
+      imgs: ['https://i.ibb.co/kVnJ5Fc7/4.jpg', 'https://i.ibb.co/93V5WdSQ/4a.jpg', 'https://i.ibb.co/N2J5zdC5/4aa.jpg'] },
 
     { id: 'kh105', code: 'KH-105', collection: 'printed', season: 'winter', name: 'Chocolate Brown Floral Printed Khaddar Suit', color: 'Brown', pieces: 3, fabric: 'Winter Khaddar', price: 2500, status: 'in-stock',
       imgs: ['https://i.ibb.co/tM63TkDb/5.jpg', 'https://i.ibb.co/vx8CZMcf/5a.jpg', 'https://i.ibb.co/93GNY3n3/5aa.jpg'] },
