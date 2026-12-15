@@ -11,7 +11,8 @@
   };
 
   var WINTER_SPEC = {
-    dupatta: { Material: 'Premium chiffon dupatta', Length: '2.5 metres', Colour: 'Matching to design' },
+     shirt: { Material: 'Premium fine lelin,khadder,dhank', Length: '2.5 metres', Work: 'Multi-head thread embroidery on front & sleeves' },
+    dupatta: { Material: 'same fabric', Length: '2.5 metres', Colour: 'Matching to design' },
     trouser: { Material: 'Dyed matching trouser (unstitched)', Length: '2.5 metres', Colour: 'Matching to design' }
   };
 
