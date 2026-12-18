@@ -135,7 +135,7 @@
     { id: 'len104', code: 'LEN-104', collection: 'printed', season: 'winter', name: 'Teal Tulip Lilen 3 Piece Suit', color: 'Teal', pieces: 3, fabric: 'Lilen', price: 2300, status: 'in-stock',
       imgs: ['https://i.ibb.co/kVnJ5Fc7/4.jpg', 'https://i.ibb.co/93V5WdSQ/4a.jpg', 'https://i.ibb.co/N2J5zdC5/4aa.jpg', 'https://i.ibb.co/gFBdrBC1/Fabric-presentation-photoshoot-f-6983cd08-2-K.jpg'] },
     { id: 'len105', code: 'LEN-105', collection: 'printed', season: 'winter', name: 'Dark Brown Lily Lilen 3 Piece Suit', color: 'Dark Brown', pieces: 3, fabric: 'Lilen', price: 2300, status: 'in-stock',
-      imgs: ['https://i.ibb.co/Y4jNdJS6/5.jpg', 'https://i.ibb.co/qYgLRJrx/5a.jpg', 'https://i.ibb.co/d032D05h/Fabric-presentation-photoshoot-f-faa7c650-2-K.jpg'] },
+      imgs: ['https://i.ibb.co/d0fwXdKk/5.jpg', 'https://i.ibb.co/Cp4hg9GL/5a.jpg', 'https://i.ibb.co/zVbHYpnn/5aa.jpg', 'https://i.ibb.co/FLGHpcBf/5aaa.jpg'] },
     { id: 'len201', code: 'LEN-201', collection: 'printed', season: 'winter', name: 'Mustard Floral Lilen 2 Piece Suit', color: 'Mustard', pieces: 2, fabric: 'Lilen', price: 1500, status: 'in-stock',
       imgs: ['https://i.ibb.co/zWFRMRN7/1.jpg', 'https://i.ibb.co/twLKPdkQ/1a.jpg', 'https://i.ibb.co/DDzybm5r/1aa.jpg', 'https://i.ibb.co/Zp6qk1Wy/1aaa.jpg'] },
     { id: 'len202', code: 'LEN-202', collection: 'printed', season: 'winter', name: 'Yellow Paisley Lilen 2 Piece Suit', color: 'Yellow', pieces: 2, fabric: 'Lilen', price: 1500, status: 'in-stock',
