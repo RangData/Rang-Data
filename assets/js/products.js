@@ -192,16 +192,16 @@
       imgs: ['https://i.ibb.co/8LTXdBc8/9.jpg', 'https://i.ibb.co/dJDnbnrS/9a.jpg'] },
 
     { id: 'dh201', code: 'DH-201', collection: 'printed', season: 'winter', name: 'Magenta Chevron Printed Dhank 2 Piece Suit', color: 'Magenta', pieces: 2, fabric: 'Warm Dhank', price: 1600, status: 'in-stock',
-      imgs: ['https://i.ibb.co/39krK58W/1.jpg', 'https://i.ibb.co/sdCsd2yW/1a.jpg'] },
+      imgs: ['https://i.ibb.co/dwN8DCXj/1.webp', 'https://i.ibb.co/xSgvn2pj/1a.webp'] },
 
     { id: 'dh202', code: 'DH-202', collection: 'printed', season: 'winter', name: 'Black Rose Printed Dhank 2 Piece Suit', color: 'Black', pieces: 2, fabric: 'Warm Dhank', price: 1600, status: 'in-stock',
-      imgs: ['https://i.ibb.co/DhDp8W7/2.jpg', 'https://i.ibb.co/QFwcvyPr/2a.jpg'] },
+      imgs: ['https://i.ibb.co/k2Z10DN0/2.webp', https://i.ibb.co/fGPxFhrY/2a.webp] },
 
     { id: 'dh203', code: 'DH-203', collection: 'printed', season: 'winter', name: 'Taupe Grey Floral Printed Dhank 2 Piece Suit', color: 'Taupe Grey', pieces: 2, fabric: 'Warm Dhank', price: 1600, status: 'in-stock',
-      imgs: ['https://i.ibb.co/9zjw2Nx/3.jpg', 'https://i.ibb.co/VYvrcMYf/3a.jpg'] },
+      imgs: ['https://i.ibb.co/knYJjjJ/3.webp', 'https://i.ibb.co/C3LBBvMT/3a.webp'] },
 
     { id: 'dh204', code: 'DH-204', collection: 'printed', season: 'winter', name: 'Olive Green Lotus Printed Dhank 2 Piece Suit', color: 'Olive Green', pieces: 2, fabric: 'Warm Dhank', price: 1600, status: 'in-stock',
-      imgs: ['https://i.ibb.co/KpS621dF/4.jpg', 'https://i.ibb.co/zH49kYQx/4a.jpg'] }
+      imgs: ['https://i.ibb.co/Mk1GvQ6T/4.webp', 'https://i.ibb.co/kVQ8QwhP/4a.webp'] }
 
    ];
 
