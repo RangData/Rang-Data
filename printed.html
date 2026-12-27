@@ -178,6 +178,7 @@
         <button type="button" class="chip" data-fabric="khaddar" role="tab" aria-selected="false">Khaddar</button>
         <button type="button" class="chip" data-fabric="lilen" role="tab" aria-selected="false">Lilen</button>
         <button type="button" class="chip" data-fabric="dhank" role="tab" aria-selected="false">Dhank</button>
+        <button type="button" class="chip" data-fabric="chiffon" role="tab" aria-selected="false">Chiffon</button>
       </div>
     </div>
     <div class="catalog-toolbar" id="pieceBar" style="margin-top:-8px" hidden>
@@ -292,7 +293,7 @@
 
 <script src="assets/js/products.js"></script>
 <script>
-// Printed page: opens on Winter with all designs; Season tabs, then Fabric (Khaddar / Lilen / Dhank), then 3 Piece / 2 Piece
+// Printed page: opens on Winter with all designs; Season tabs, then Fabric (Khaddar / Lilen / Dhank / Chiffon), then 3 Piece / 2 Piece
 window.RD_PAGE = { init: function () {
   var P = window.RD_PRODUCTS;
   var grid = document.getElementById('printedProducts');
@@ -309,6 +310,7 @@ window.RD_PAGE = { init: function () {
     if (f.indexOf('khaddar') > -1 || f.indexOf('khadder') > -1) return 'khaddar';
     if (f.indexOf('lilen') > -1) return 'lilen';
     if (f.indexOf('dhank') > -1) return 'dhank';
+    if (f.indexOf('chiffon') > -1) return 'chiffon';
     return 'other';
   }
 
@@ -378,7 +380,7 @@ window.RD_PAGE = { init: function () {
   // URL: ?season=winter&fabric=khaddar&pieces=3  (purane ?book=1..4 links bhi chalte hain)
   var q = location.search;
   var ms = /[?&]season=(summer|winter)/.exec(q);
-  var mf = /[?&]fabric=(all|khaddar|lilen|dhank)/.exec(q);
+  var mf = /[?&]fabric=(all|khaddar|lilen|dhank|chiffon)/.exec(q);
   var mp = /[?&]pieces=(all|2|3)/.exec(q);
   var mb = /[?&]book=(all|1|2|3|4)/.exec(q);
   if (ms) state.season = ms[1];
