@@ -68,7 +68,7 @@
               <a href="shop.html">Shop All</a>
               <a href="summer.html">Summer Collection</a>
               <a href="winter.html">Winter Collection</a>
-              <a href="printed.html">Printed Collection <span class="soon">Soon</span></a>
+              <a href="printed.html">Printed Collection</a>
             </div>
           </li>
           <li><a href="about.html">About</a></li>
@@ -123,7 +123,7 @@
           <a href="shop.html">Shop All</a>
           <a href="summer.html">Summer Collection</a>
           <a href="winter.html">Winter Collection</a>
-          <a href="printed.html">Printed Collection (Soon)</a>
+          <a href="printed.html">Printed Collection</a>
         </div>
       </li>
       <li><a href="about.html">About Us</a></li>
@@ -174,7 +174,7 @@
         <div class="spec-list" id="pdpSpecs"></div>
 
         <div class="pdp-trust">
-          <div><i class="fa-solid fa-truck-fast" aria-hidden="true"></i><span>Flat Rs. 250 delivery nationwide &mdash; free when your bag has 3 items or more.</span></div>
+          <div><i class="fa-solid fa-truck-fast" aria-hidden="true"></i><span>Delivery Rs. 250 in Lahore, Rs. 350 other cities &mdash; free when your bag has 3 items or more.</span></div>
           <div><i class="fa-solid fa-money-bill-wave" aria-hidden="true"></i><span>Cash on delivery available, or bank transfer if you prefer.</span></div>
           <div><i class="fa-solid fa-rotate-left" aria-hidden="true"></i><span>7 day exchange on unused, uncut fabric. <a class="link-underline" href="policies.html#returns">Read the policy</a>.</span></div>
         </div>
@@ -213,7 +213,7 @@
       <ul>
         <li>Dispatch within 1 to 2 working days of order confirmation.</li>
         <li>Delivery in 3 to 5 working days for major cities, 5 to 7 for other areas.</li>
-        <li>Flat Rs. 250 delivery charge. Free when your bag has 3 items or more.</li>
+        <li>Delivery charge: Rs. 250 in Lahore, Rs. 350 for other cities. Free when your bag has 3 items or more.</li>
         <li>Cash on delivery across Pakistan, or bank transfer before dispatch.</li>
         <li>Exchange within 7 days of delivery on unused, uncut and unwashed fabric. <a class="link-underline" href="policies.html#returns">Full policy</a>.</li>
       </ul>
@@ -296,7 +296,7 @@
         <h4>Get in Touch</h4>
         <ul class="footer-contact">
           <li><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><a href="https://wa.me/923406751076" target="_blank" rel="noopener">+92 340 675 1076</a></li>
-          <li><i class="fa-regular fa-envelope" aria-hidden="true"></i><p>Email: <a href="https://mail.google.com/mail/?view=cm&fs=1&to=12rangdata@gmail.com" target="_blank" style="display:inline; color:#d0c0c0; text-decoration:underline;">12rangdata@gmail.com</a></p>
+          <li><i class="fa-regular fa-envelope" aria-hidden="true"></i><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=12rangdata@gmail.com" target="_blank" rel="noopener">12rangdata@gmail.com</a></li>
           <li><i class="fa-regular fa-clock" aria-hidden="true"></i><span>Mon &ndash; Sat, 10am &ndash; 8pm (PKT)</span></li>
           <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>Lahore, Punjab, Pakistan</span></li>
         </ul>
@@ -328,7 +328,7 @@
 </aside>
 <a class="wa-float" href="https://wa.me/923406751076" target="_blank" rel="noopener" aria-label="Order on WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
 <div class="toast-stack" id="toastStack" aria-live="polite"></div>
-</script><script src="assets/js/products.js"></script>
+<script src="assets/js/products.js"></script>
 <script>
 
 window.RD_PAGE = { init: function () {
@@ -461,16 +461,20 @@ window.RD_PAGE = { init: function () {
   }).join('');
 
   /* ---- details tab ---- */
+  var isPrinted = p.collection === 'printed';
+  var kind = isPrinted ? 'printed' : 'embroidered';
   var included = p.pieces === 3
-    ? 'embroidered shirt, matching dupatta and matching trouser'
-    : 'embroidered shirt and matching trouser';
+    ? kind + ' shirt, matching dupatta and matching trouser'
+    : kind + ' shirt and matching trouser';
   document.getElementById('tabDetailsBody').innerHTML =
     '<h3>' + esc(p.name) + '</h3>' +
     '<p>' + esc(p.code) + ' is a ' + p.pieces + ' piece unstitched suit in ' + esc(p.color.toLowerCase()) +
       ', cut from ' + esc(p.fabric.toLowerCase()) + '. The set includes ' + included +
       ', all supplied as uncut fabric so your tailor can work to your own measurements.</p>' +
-    '<p>Embroidery is multi-head industrial threadwork across the shirt front and sleeves, ' +
-      'designed in-house and matched to the base dye rather than added afterwards.</p>' +
+    (isPrinted
+      ? '<p>The design is a digital print on ' + esc(p.fabric.toLowerCase()) + ', with the shirt, dupatta and trouser cut from the same fabric.</p>'
+      : '<p>Embroidery is multi-head industrial threadwork across the shirt front and sleeves, ' +
+        'designed in-house and matched to the base dye rather than added afterwards.</p>') +
     '<ul>' +
       '<li>Article code: ' + esc(p.code) + '</li>' +
       '<li>Collection: ' + esc(col.label) + '</li>' +
@@ -498,7 +502,7 @@ window.RD_PAGE = { init: function () {
     sku: p.code.replace(/\s+/g, ''),
     mpn: p.code.replace(/\s+/g, ''),
     image: p.imgs,
-    description: p.pieces + ' piece unstitched embroidered ' + p.fabric + ' suit in ' + p.color + '.',
+    description: p.pieces + ' piece unstitched ' + (p.collection === 'printed' ? 'printed ' : 'embroidered ') + p.fabric + ' suit in ' + p.color + '.',
     color: p.color,
     material: p.fabric,
     brand: { '@type': 'Brand', name: 'RANG DATA' },
