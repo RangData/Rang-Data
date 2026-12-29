@@ -344,13 +344,14 @@ window.RD_PAGE = { init: function () {
   }
 
   var sold = p.status !== 'in-stock';
+  var pi = window.rdPriceInfo(p);
   var pcs = p.pieces + ' Pcs Unstitched';
 
   /* ---- head + breadcrumb ---- */
   document.title = p.name + ' (' + p.code + ') | RANG DATA';
   var md = document.querySelector('meta[name="description"]');
   if (md) md.setAttribute('content', p.name + ' \u2014 ' + pcs + ' ' + p.fabric +
-    ' suit, code ' + p.code + '. ' + money(p.price) + '. ' +
+    ' suit, code ' + p.code + '. ' + money(pi.price) + '. ' +
     (sold ? 'Currently sold out.' : 'In stock, cash on delivery across Pakistan.'));
   var can = document.querySelector('link[rel="canonical"]');
   if (can) can.setAttribute('href', 'https://rangdata.com/product.html?id=' + encodeURIComponent(p.id));
@@ -401,7 +402,7 @@ window.RD_PAGE = { init: function () {
   /* ---- text ---- */
   document.getElementById('pdpCode').textContent = p.code;
   document.getElementById('pdpName').textContent = p.name;
-  document.getElementById('pdpPrice').textContent = money(p.price);
+  document.getElementById('pdpPrice').innerHTML = window.rdPriceHTML(pi) + (pi.onSale ? ' <span class="badge" style="background:#4A0424;color:#fff;vertical-align:middle">' + window.RD_CONFIG.sale.percent + '% OFF</span>' : '');
 
   document.getElementById('pdpBadges').innerHTML =
     (sold ? '<span class="badge badge-soldout">Sold out</span>' : '<span class="badge badge-stock">In stock</span>') +
@@ -435,7 +436,7 @@ window.RD_PAGE = { init: function () {
         '<button type="button" class="btn btn-ghost" data-buy="' + esc(p.id) + '" data-qty-source="#pdpQty">Buy it now</button>' +
       '</div>' +
       '<a class="btn btn-wa btn-block" target="_blank" rel="noopener" href="https://wa.me/923406751076?text=' +
-        encodeURIComponent('Hi RANG DATA, I want to order ' + p.code + ' (' + p.name + ') \u2014 ' + money(p.price)) +
+        encodeURIComponent('Hi RANG DATA, I want to order ' + p.code + ' (' + p.name + ') \u2014 ' + money(pi.price)) +
       '"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Order on WhatsApp</a>' +
       '<p class="pdp-note">Add 3 items to your bag and delivery is on us.</p>';
 
@@ -510,7 +511,7 @@ window.RD_PAGE = { init: function () {
       '@type': 'Offer',
       url: 'https://rangdata.com/product.html?id=' + p.id,
       priceCurrency: 'PKR',
-      price: p.price,
+      price: pi.price,
       availability: sold ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock',
       itemCondition: 'https://schema.org/NewCondition',
       seller: { '@type': 'Organization', name: 'RANG DATA' }
