@@ -1,9 +1,9 @@
-# RANG DATA — Luxury Unstitched Embroidered Suits
+# RANG DATA — Luxury Unstitched Suits
 
-Pakistani luxury apparel brand producing unstitched embroidered 2 and 3 piece suits. Online store with cash on delivery across Pakistan.
+Pakistani luxury apparel brand producing unstitched 2 and 3 piece suits. Online store with cash on delivery across Pakistan.
 
 ## 🌐 Website
-[https://rangdata.github.io/Rang-Data/](https://rangdata.github.io/Rang-Data/)
+[https://rangdata.com](https://rangdata.com)
 
 ## 📞 Contact
 - **WhatsApp:** +92 340 675 1076
@@ -12,7 +12,7 @@ Pakistani luxury apparel brand producing unstitched embroidered 2 and 3 piece su
 ## 🛍️ Collections
 - Summer Collection (Lawn & Slub)
 - Winter Collection (Viscose, Khaddar & Dhank)
-- Printed Collection (Coming Soon)
+- Printed Collection (Khaddar, Lilen, Dhank & Chiffon)
 
 ## 📱 Social Media
 - [Instagram](https://www.instagram.com/rangdata.official/)
