@@ -13,6 +13,8 @@
     cartKey: 'rd_cart_v2',
     orderKey: 'rd_last_order',
     currency: 'Rs.',
+    /* SALE: percent 0 kar do to sale band. until = aakhri din ki raat 12 baje (PKT) */
+    sale: { percent: 10, collection: 'printed', until: '2027-02-01T00:00:00+05:00' },
     location: 'Lahore, Punjab, Pakistan',
     social: {
       instagram: 'https://www.instagram.com/rangdata.official/',
@@ -37,6 +39,19 @@
     });
   }
   window.rdEsc = esc;
+
+  /* ---------- SALE: sale price ek hi jagah se nikalti hai ---------- */
+  function priceInfo(p) {
+    var S = CFG.sale;
+    var on = !!(S && S.percent > 0 && p.collection === S.collection && p.status === 'in-stock' && Date.now() < new Date(S.until).getTime());
+    return { price: on ? Math.round(p.price * (100 - S.percent) / 100) : p.price, was: p.price, onSale: on };
+  }
+  window.rdPriceInfo = priceInfo;
+  function priceHTML(pi) {
+    if (!pi.onSale) return money(pi.price);
+    return '<s style="opacity:.55;font-weight:400;margin-right:6px">' + money(pi.was) + '</s>' + money(pi.price);
+  }
+  window.rdPriceHTML = priceHTML;
 
   /* ------------------------------------------------------------------ toast */
   function toast(msg, icon) {
@@ -77,10 +92,11 @@
     detailed: function () {
       return this.items.map(function (row) {
         var p = P.get(row.id);
+        var pi = priceInfo(p);
         return {
           id: p.id, code: p.code, name: p.name, color: p.color, pieces: p.pieces,
           fabric: p.fabric, collection: p.collection, img: p.imgs[0],
-          price: p.price, qty: row.qty, line: p.price * row.qty
+          price: pi.price, was: pi.was, qty: row.qty, line: pi.price * row.qty
         };
       });
     },
@@ -128,7 +144,7 @@
           list.innerHTML = '<div class="cart-empty"><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i><p>Your shopping bag is empty.</p><a class="btn btn-ghost btn-sm" href="shop.html">Browse collections</a></div>';
         } else {
           list.innerHTML = this.detailed().map(function (it) {
-            return '<div class="cart-row"><a href="product.html?id=' + encodeURIComponent(it.id) + '"><img src="' + esc(it.img) + '" alt="' + esc(it.name) + '" loading="lazy"></a><div><div class="cart-code">' + esc(it.code) + '</div><a class="cart-name" href="product.html?id=' + encodeURIComponent(it.id) + '">' + esc(it.name) + '</a><div class="cart-price">' + money(it.price) + '</div><div class="cart-row-foot"><div class="qty-box"><button type="button" aria-label="Decrease quantity" data-cart-dec="' + esc(it.id) + '">&minus;</button><input type="text" inputmode="numeric" value="' + it.qty + '" aria-label="Quantity for ' + esc(it.code) + '" data-cart-qty="' + esc(it.id) + '"><button type="button" aria-label="Increase quantity" data-cart-inc="' + esc(it.id) + '">+</button></div><button type="button" class="cart-remove" data-cart-remove="' + esc(it.id) + '">Remove</button></div></div></div>';
+            return '<div class="cart-row"><a href="product.html?id=' + encodeURIComponent(it.id) + '"><img src="' + esc(it.img) + '" alt="' + esc(it.name) + '" loading="lazy"></a><div><div class="cart-code">' + esc(it.code) + '</div><a class="cart-name" href="product.html?id=' + encodeURIComponent(it.id) + '">' + esc(it.name) + '</a><div class="cart-price">' + priceHTML({ price: it.price, was: it.was, onSale: it.was > it.price }) + '</div><div class="cart-row-foot"><div class="qty-box"><button type="button" aria-label="Decrease quantity" data-cart-dec="' + esc(it.id) + '">&minus;</button><input type="text" inputmode="numeric" value="' + it.qty + '" aria-label="Quantity for ' + esc(it.code) + '" data-cart-qty="' + esc(it.id) + '"><button type="button" aria-label="Increase quantity" data-cart-inc="' + esc(it.id) + '">+</button></div><button type="button" class="cart-remove" data-cart-remove="' + esc(it.id) + '">Remove</button></div></div></div>';
           }).join('');
         }
       }
@@ -162,9 +178,10 @@
   /* ---------- CARD MARKUP ---------- */
   function cardHTML(p) {
     var sold = p.status !== 'in-stock';
+    var pi = priceInfo(p);
     var url = 'product.html?id=' + encodeURIComponent(p.id);
     var alt = p.imgs[1] || p.imgs[0];
-    return '<article class="card' + (sold ? ' is-soldout' : '') + '" data-id="' + esc(p.id) + '"><a class="card-media" href="' + url + '" aria-label="' + esc(p.name + ' — ' + p.code) + '"><img class="card-img-main" src="' + esc(p.imgs[0]) + '" alt="' + esc(p.name) + '" loading="lazy" decoding="async"><img class="card-img-alt" src="' + esc(alt) + '" alt="" aria-hidden="true" loading="lazy" decoding="async"><span class="card-flags">' + (sold ? '<span class="badge badge-soldout">Sold out</span>' : '') + '</span></a><div class="card-quick">' + (sold ? '<a class="btn btn-ghost btn-sm" href="' + url + '">View details</a>' : '<button type="button" class="btn btn-sm" data-add="' + esc(p.id) + '">Add to bag</button>') + '</div><div class="card-body"><div class="card-code">' + esc(p.code) + '</div><h3 class="card-title"><a href="' + url + '">' + esc(p.name) + '</a></h3><div class="card-meta">' + p.pieces + ' pcs unstitched &middot; ' + esc(p.fabric) + '</div><div class="card-price">' + money(p.price) + (sold ? ' <span class="card-meta">(unavailable)</span>' : '') + '</div></div></article>';
+    return '<article class="card' + (sold ? ' is-soldout' : '') + '" data-id="' + esc(p.id) + '"><a class="card-media" href="' + url + '" aria-label="' + esc(p.name + ' — ' + p.code) + '"><img class="card-img-main" src="' + esc(p.imgs[0]) + '" alt="' + esc(p.name) + '" loading="lazy" decoding="async"><img class="card-img-alt" src="' + esc(alt) + '" alt="" aria-hidden="true" loading="lazy" decoding="async"><span class="card-flags">' + (sold ? '<span class="badge badge-soldout">Sold out</span>' : (pi.onSale ? '<span class="badge" style="background:#4A0424;color:#fff">' + CFG.sale.percent + '% OFF</span>' : '')) + '</span></a><div class="card-quick">' + (sold ? '<a class="btn btn-ghost btn-sm" href="' + url + '">View details</a>' : '<button type="button" class="btn btn-sm" data-add="' + esc(p.id) + '">Add to bag</button>') + '</div><div class="card-body"><div class="card-code">' + esc(p.code) + '</div><h3 class="card-title"><a href="' + url + '">' + esc(p.name) + '</a></h3><div class="card-meta">' + p.pieces + ' pcs unstitched &middot; ' + esc(p.fabric) + '</div><div class="card-price">' + priceHTML(pi) + (sold ? ' <span class="card-meta">(unavailable)</span>' : '') + '</div></div></article>';
   }
   window.rdCardHTML = cardHTML;
 
@@ -192,7 +209,7 @@
           box.innerHTML = '<div class="s-empty">No match for &ldquo;' + esc(q) + '&rdquo;. Try a code like RD0545 or a colour.</div>';
         } else {
           box.innerHTML = hits.map(function (p) {
-            return '<a href="product.html?id=' + encodeURIComponent(p.id) + '"><img src="' + esc(p.imgs[0]) + '" alt="" loading="lazy"><span><span class="s-code">' + esc(p.code) + '</span><span class="s-name">' + esc(p.name) + '</span><span class="s-price">' + money(p.price) + (p.status === 'in-stock' ? '' : ' &middot; sold out') + '</span></span></a>';
+            return '<a href="product.html?id=' + encodeURIComponent(p.id) + '"><img src="' + esc(p.imgs[0]) + '" alt="" loading="lazy"><span><span class="s-code">' + esc(p.code) + '</span><span class="s-name">' + esc(p.name) + '</span><span class="s-price">' + priceHTML(priceInfo(p)) + (p.status === 'in-stock' ? '' : ' &middot; sold out') + '</span></span></a>';
           }).join('');
         }
         box.classList.add('open');
